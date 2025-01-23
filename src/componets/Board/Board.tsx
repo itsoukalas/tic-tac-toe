@@ -4,15 +4,15 @@ import "./Board.css";
 const Board = () => {
   return (
     <div id="board">
-      <Cell value="X" />
-      <Cell value="X" />
-      <Cell value="X" />
-      <Cell value="O" />
-      <Cell value="X" />
-      <Cell value="O" />
-      <Cell value="X" />
-      <Cell value="" />
-      <Cell value="" />
+      <Cell valuee="X" canHighlight={true}/>
+      <Cell valuee="X" canHighlight={true}/>
+      <Cell valuee="X" canHighlight={true}/>
+      <Cell valuee="O" canHighlight={false}/>
+      <Cell valuee="X" canHighlight={false}/>
+      <Cell valuee="O" canHighlight={false}/>
+      <Cell valuee="X" canHighlight={false}/>
+      <Cell valuee=""  alnighlight={false}/>
+      <Cell valuee=""  alnighlight={false}/>
     </div>
   );
 };

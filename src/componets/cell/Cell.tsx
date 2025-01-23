@@ -1,9 +1,21 @@
 import "./Cell.css";
+import classNames from "classnames";
 
-const Cell = (props:string) => {
+const Cell = (props) => {
+  let cellContextClasses = "cell-content";
+  let cellClasses = "cell";
+
+  if (props.canHighlight) {
+    cellClasses += " winner";
+  }
+
+  if (props.valuee) {
+    cellContextClasses += " populated";
+  }
+
   return (
-    <button className="cell">
-      <span className="cell-content populated">{props.value}</span>
+    <button className={cellClasses}>
+      <span className={cellContextClasses}>{props.valuee}</span>
     </button>
   );
 };

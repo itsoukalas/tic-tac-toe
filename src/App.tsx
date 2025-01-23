@@ -1,5 +1,5 @@
 
-import "./componets/Game.css";
+
 import Game from "./componets/Game";
 
 function App() {

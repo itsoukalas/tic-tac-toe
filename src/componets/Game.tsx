@@ -1,38 +1,13 @@
+import React from "react";
+import "./Game.css";
+import Board from "./Board/Board";
+
 const Game = () => {
-  
   return (
     <>
       <div id="game">
         <h1>Tic Tac Toe</h1>
-        <div id="board">
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-          <button className="cell">
-            <span className="cell-content"></span>
-          </button>
-        </div>
+        <Board></Board>
       </div>
 
       <div id="modal-overlay">

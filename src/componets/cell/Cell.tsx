@@ -1,9 +1,9 @@
 import "./Cell.css";
 
-const Cell = () => {
+const Cell = (props:string) => {
   return (
     <button className="cell">
-      <span className="cell-content"></span>
+      <span className="cell-content populated">{props.value}</span>
     </button>
   );
 };

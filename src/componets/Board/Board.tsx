@@ -4,15 +4,15 @@ import "./Board.css";
 const Board = () => {
   return (
     <div id="board">
-      <Cell />
-      <Cell />
-      <Cell />
-      <Cell />
-      <Cell />
-      <Cell />
-      <Cell />
-      <Cell />
-      <Cell />
+      <Cell value="X" />
+      <Cell value="X" />
+      <Cell value="X" />
+      <Cell value="O" />
+      <Cell value="X" />
+      <Cell value="O" />
+      <Cell value="X" />
+      <Cell value="" />
+      <Cell value="" />
     </div>
   );
 };

@@ -1,12 +1,10 @@
-
-
 import Game from "./componets/Game";
 
-function App() {
 
+function App() {
   return (
     <>
-    <Game></Game>
+      <Game></Game>
     </>
   );
 }

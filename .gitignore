@@ -1,0 +1,48 @@
+### Node
+node_modules/
+
+### Build outputs
+dist/
+build/
+
+### TypeScript
+*.tsbuildinfo
+
+### Vite
+.vite/
+
+### Environment
+.env
+.env.*
+
+### Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### OS
+.DS_Store
+Thumbs.db
+
+### Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+### Optional: local overrides
+local.env
+
+### Coverage
+coverage/
+
+### JetBrains
+.idea/
+
+### Misc
+.cache/
+/.pnp/
+.pnp.js

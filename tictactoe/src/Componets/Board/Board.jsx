@@ -5,7 +5,7 @@ export const Board = () => {
     return (
         <>
             <div id="board">
-                <Cell value="X" />
+                <Cell value="X" canHighlight={true } />
                 <Cell />
                 <Cell />
                 <Cell />

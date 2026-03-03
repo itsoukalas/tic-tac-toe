@@ -1,17 +1,20 @@
 import React from 'react'
 import './Cell.css'
+import classNames from 'classnames'
 
 export const Cell = (props) => {
-    let cellClasses = 'cell'
-    let cellContentClasses = 'cell-content '
+    const cellClasses = classNames(
+        {
+            cell: true,
+            winner:props.canHighlight
+        });
 
-    if (props.canHighlight) {
-        cellClasses+=' winner'
-    }
-
-    if (props.value) {
-        cellContentClasses += 'populated'
-    }
+    const cellContentClasses = classNames(
+        {
+            'cell-content ': true,
+            populated: props.value
+        });
+    
     return (
         <button className={cellClasses}>
             <span className={cellContentClasses}>{props.value}</span>

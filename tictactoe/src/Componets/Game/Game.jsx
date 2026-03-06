@@ -1,12 +1,19 @@
-import React from 'react'
+import React ,{useState} from 'react'
 import './Game.css'
 import { Board } from '../Board/Board'
 
 export const Game = () => {
-    const cellValues = ['', '', '', '', '', '', '', '', ''];
+    const [cellValues,setCellValues] = useState(['', '', '', '', '', '', '', '', '']);
     const winningCombination = [];
 
+    console.log('Rendering Game component');
+
     const onCellClicked = (cellIndex) => {
+        'spread operator ... is used to create a new array that is a copy of the original cellValues array.'
+        ' This allows us to modify the new array without affecting the original one, which is important for maintaining immutability in React state management.'
+        const newCellValues = [...cellValues];  
+        newCellValues[cellIndex] = 'X';
+        setCellValues(newCellValues);
         console.log(`Cell ${cellIndex} clicked!`);
     }
 

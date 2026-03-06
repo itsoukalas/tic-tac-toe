@@ -4,6 +4,7 @@ import { Board } from '../Board/Board'
 
 export const Game = () => {
     const [cellValues,setCellValues] = useState(['', '', '', '', '', '', '', '', '']);
+    const [xIsNext, setXIsNext] = useState(true);
     const winningCombination = [];
 
     console.log('Rendering Game component');
@@ -12,8 +13,9 @@ export const Game = () => {
         'spread operator ... is used to create a new array that is a copy of the original cellValues array.'
         ' This allows us to modify the new array without affecting the original one, which is important for maintaining immutability in React state management.'
         const newCellValues = [...cellValues];  
-        newCellValues[cellIndex] = 'X';
+        newCellValues[cellIndex] = xIsNext?'X':'O';
         setCellValues(newCellValues);
+        setXIsNext(!xIsNext);
         console.log(`Cell ${cellIndex} clicked!`);
     }
 

@@ -4,7 +4,7 @@ import './ResultModal.css'
 export const ResultModal = () => {
     return (
         <>
-            <div id="modal-overlay">
+            <div id="modal-overlay" className="modal-open">
                 <div id="game-result-modal">
                     <div id="result-container">
                         <div id="winner-container">

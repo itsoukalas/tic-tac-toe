@@ -1,43 +1,59 @@
-import React ,{useState} from 'react'
-import './Game.css'
-import { Board } from '../Board/Board'
-import { ResultModal } from '../ResultModal/ResultModal';
+import React, { useState } from "react";
+import "./Game.css";
+import { Board } from "../Board/Board";
+import { ResultModal } from "../ResultModal/ResultModal";
+import { calculateWinner } from "../../Utils/WinnerCalculator";
 
 export const Game = () => {
-    const [cellValues,setCellValues] = useState(['', '', '', '', '', '', '', '', '']);
-    const [xIsNext, setXIsNext] = useState(true);
-    const winningCombination = [];
+  const [cellValues, setCellValues] = useState([
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+  ]);
+  const [xIsNext, setXIsNext] = useState(true);
+  const [IsGameOver, setIsGameOver] = useState(false);
 
-    const isCellEmpty=(cellIndex)=> cellValues[cellIndex] === '' ;
+  const winningCombination = [];
 
-    console.log('Rendering Game component');
+  const isCellEmpty = (cellIndex) => cellValues[cellIndex] === "";
 
-    const onCellClicked = (cellIndex) => {
+  console.log("Rendering Game component");
 
-        if(isCellEmpty(cellIndex)){
-         'spread operator ... is used to create a new array that is a copy of the original cellValues array.'
-        ' This allows us to modify the new array without affecting the original one, which is important for maintaining immutability in React state management.'
-        const newCellValues = [...cellValues];  
-        newCellValues[cellIndex] = xIsNext?'X':'O';
-        setCellValues(newCellValues);
-        setXIsNext(!xIsNext);
-        console.log(`Cell ${cellIndex} clicked!`);
-        }    
+  const onCellClicked = (cellIndex) => {
+    if (isCellEmpty(cellIndex)) {
+      ("spread operator ... is used to create a new array that is a copy of the original cellValues array.");
+      (" This allows us to modify the new array without affecting the original one, which is important for maintaining immutability in React state management.");
+      const newCellValues = [...cellValues];
+
+      newCellValues[cellIndex] = xIsNext ? "X" : "O";
+
+      const calcResult=calculateWinner(newCellValues,cellIndex);
+
+      setCellValues(newCellValues);
+      setXIsNext(!xIsNext);
+      console.log(`Cell ${cellIndex} clicked!`);
+
+      setIsGameOver(calcResult.hasResult);
     }
+  };
 
-    return (
-        <>
-            <div id="game">
-                <h1>Tic Tac Toe</h1>
-                <Board
-                    cellValues={cellValues}
-                    winningCombination={winningCombination}
-                    cellClicked={onCellClicked}
-                />
-            </div>
-            <ResultModal IsGameOver={false}/>
-
-        </>
-    )
-}
-
+  return (
+    <>
+      <div id="game">
+        <h1>Tic Tac Toe</h1>
+        <Board
+          cellValues={cellValues}
+          winningCombination={winningCombination}
+          cellClicked={onCellClicked}
+        />
+      </div>
+      <ResultModal IsGameOver={IsGameOver} />
+    </>
+  );
+};

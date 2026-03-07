@@ -19,12 +19,21 @@ export const Game = () => {
   const [xIsNext, setXIsNext] = useState(true);
   const [IsGameOver, setIsGameOver] = useState(false);
   const [winner, setWinner] = useState();
-  const [winningCombination,setWinningCombination] = useState([]);
+  const [winningCombination, setWinningCombination] = useState([]);
   const [numberOfTurnsLeft, setNumberOfTurnsLeft] = useState(9);
 
   const isCellEmpty = (cellIndex) => cellValues[cellIndex] === "";
 
   console.log("Rendering Game component");
+
+  const restartGame = () => {
+    setCellValues(["", "", "", "", "", "", "", "", ""]);
+    setXIsNext(true);
+    setIsGameOver(false);
+    setWinner(undefined);
+    setWinningCombination([]);
+    setNumberOfTurnsLeft(9);
+  };
 
   const onCellClicked = (cellIndex) => {
     if (isCellEmpty(cellIndex)) {
@@ -64,7 +73,11 @@ export const Game = () => {
           cellClicked={onCellClicked}
         />
       </div>
-      <ResultModal IsGameOver={IsGameOver} winner={winner} />
+      <ResultModal
+        IsGameOver={IsGameOver}
+        winner={winner}
+        onNewGameClicked={restartGame}
+      />
     </>
   );
 };

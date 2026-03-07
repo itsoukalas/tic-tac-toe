@@ -20,6 +20,7 @@ export const Game = () => {
   const [IsGameOver, setIsGameOver] = useState(false);
 
   const winningCombination = [];
+ const [numberOfTurnsLeft, setNumberOfTurnsLeft] = useState(9);
 
   const isCellEmpty = (cellIndex) => cellValues[cellIndex] === "";
 
@@ -33,13 +34,17 @@ export const Game = () => {
 
       newCellValues[cellIndex] = xIsNext ? "X" : "O";
 
-      const calcResult=calculateWinner(newCellValues,cellIndex);
+        const newNumberOfTurnsLeft = numberOfTurnsLeft - 1;
+
+      //Calculate the result after the cell value has been updated
+      const calcResult = calculateWinner(newCellValues,newNumberOfTurnsLeft, cellIndex);
 
       setCellValues(newCellValues);
       setXIsNext(!xIsNext);
       console.log(`Cell ${cellIndex} clicked!`);
 
       setIsGameOver(calcResult.hasResult);
+      setNumberOfTurnsLeft(newNumberOfTurnsLeft);
     }
   };
 

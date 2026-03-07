@@ -43,7 +43,11 @@ const winningMatrix = {
   ],
 };
 
-export const calculateWinner = (cellValues, cellIndex) => {
+export const calculateWinner = (
+  cellValues,
+  newNumberOfTurnsLeft,
+  cellIndex,
+) => {
   //{} = Object literal (creates a JavaScript object)
   //() = Parentheses (would be for grouping or function calls)
 
@@ -51,17 +55,34 @@ export const calculateWinner = (cellValues, cellIndex) => {
 
   for (let i = 0; i < winningRanges.length; i++) {
     const currentValue = cellValues[cellIndex];
-    const firstOption=cellValues[winningRanges[i][0]];
-    const secondOption=cellValues[winningRanges[i][1]];
+    const firstOption = cellValues[winningRanges[i][0]];
+    const secondOption = cellValues[winningRanges[i][1]];
 
-    if (currentValue !== "" && currentValue === firstOption && currentValue === secondOption) {
+    if (
+      currentValue !== "" &&
+      currentValue === firstOption &&
+      currentValue === secondOption
+    ) {
       return {
         hasResult: true,
         winner: currentValue,
-        winningCombination: [cellIndex, winningRanges[i][0], winningRanges[i][1]],
+        winningCombination: [
+          cellIndex,
+          winningRanges[i][0],
+          winningRanges[i][1],
+        ],
       };
     }
   }
+
+  if (newNumberOfTurnsLeft === 0) {
+    return {
+      hasResult: true,
+      winner: "undefined",
+      winningCombination: [],
+    };
+  }
+
   return {
     hasResult: false,
     winner: undefined,

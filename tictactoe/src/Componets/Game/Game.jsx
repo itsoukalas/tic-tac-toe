@@ -35,7 +35,7 @@ export const Game = () => {
                     cellClicked={onCellClicked}
                 />
             </div>
-            <ResultModal />
+            <ResultModal IsGameOver={false}/>
 
         </>
     )

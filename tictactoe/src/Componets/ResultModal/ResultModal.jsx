@@ -1,10 +1,15 @@
 import React from 'react'
 import './ResultModal.css'
+import classNames from 'classnames';
 
-export const ResultModal = () => {
+export const ResultModal = (props) => {
+    const resultModalClasses=classNames({
+            'modal-open':props.IsGameOver
+    });
+
     return (
         <>
-            <div id="modal-overlay" className="modal-open">
+            <div id="modal-overlay" className={resultModalClasses}>
                 <div id="game-result-modal">
                     <div id="result-container">
                         <div id="winner-container">

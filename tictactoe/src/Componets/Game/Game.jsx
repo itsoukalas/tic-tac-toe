@@ -18,9 +18,9 @@ export const Game = () => {
   ]);
   const [xIsNext, setXIsNext] = useState(true);
   const [IsGameOver, setIsGameOver] = useState(false);
-
-  const winningCombination = [];
- const [numberOfTurnsLeft, setNumberOfTurnsLeft] = useState(9);
+  const [winner, setWinner] = useState();
+  const [winningCombination,setWinningCombination] = useState([]);
+  const [numberOfTurnsLeft, setNumberOfTurnsLeft] = useState(9);
 
   const isCellEmpty = (cellIndex) => cellValues[cellIndex] === "";
 
@@ -34,10 +34,14 @@ export const Game = () => {
 
       newCellValues[cellIndex] = xIsNext ? "X" : "O";
 
-        const newNumberOfTurnsLeft = numberOfTurnsLeft - 1;
+      const newNumberOfTurnsLeft = numberOfTurnsLeft - 1;
 
       //Calculate the result after the cell value has been updated
-      const calcResult = calculateWinner(newCellValues,newNumberOfTurnsLeft, cellIndex);
+      const calcResult = calculateWinner(
+        newCellValues,
+        newNumberOfTurnsLeft,
+        cellIndex,
+      );
 
       setCellValues(newCellValues);
       setXIsNext(!xIsNext);
@@ -45,6 +49,8 @@ export const Game = () => {
 
       setIsGameOver(calcResult.hasResult);
       setNumberOfTurnsLeft(newNumberOfTurnsLeft);
+      setWinner(calcResult.winner);
+      setWinningCombination(calcResult.winningCombination);
     }
   };
 
@@ -58,7 +64,7 @@ export const Game = () => {
           cellClicked={onCellClicked}
         />
       </div>
-      <ResultModal IsGameOver={IsGameOver} />
+      <ResultModal IsGameOver={IsGameOver} winner={winner} />
     </>
   );
 };

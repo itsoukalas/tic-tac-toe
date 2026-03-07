@@ -7,13 +7,15 @@ export const ResultModal = (props) => {
             'modal-open':props.IsGameOver
     });
 
+    const message=props.winner ? `Player ${props.winner} wins!` : "It's a draw!";
+
     return (
         <>
             <div id="modal-overlay" className={resultModalClasses}>
                 <div id="game-result-modal">
                     <div id="result-container">
                         <div id="winner-container">
-                            <span></span>
+                            <span>{message}</span>
                         </div>
                     </div>
                     <div id="new-game-container">
